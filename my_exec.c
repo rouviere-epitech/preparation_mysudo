@@ -1,49 +1,29 @@
 /*
 ** EPITECH PROJECT, 2025
-** my_exec
+** my_strlen
 ** File description:
-** my_exec
+** Task03 of day04
 */
 #include <stdio.h>
 #include <unistd.h>
 #include <stdlib.h>
+#include <string.h>
 #include <crypt.h>
-#define HASH "REPLACE_WITH_YOUR_HASH"
-
-int my_strlen(char const *str)
-{
-    int size = 0;
-
-    for (; str[size]; size++){
-    }
-    return size;
-}
-
-int my_strcomp(char *str1, char *str2)
-{
-    if (my_strlen(str1) != my_strlen(str2))
-        return 1;
-    for (int i = 0; str2[i] != '\0' && str2[i] != '\0'; i++) {
-        if (str1[i] != str2[i])
-            return 1;
-    }
-    return 0;
-}
+#include "my.h"
 
 int check_password(const char *password_hash)
 {
     char *input = NULL;
-    char *buffer = NULL;
-    size_t bufsize = 0;
-    size_t characters;
+    char *user_try = NULL;
 
     input = getpass("Enter your password: ");
-    buffer = crypt(input, password_hash);
-    printf("%s \n%s\n", buffer, HASH);
-    if (my_strcomp(buffer, password_hash) == 0) {
+    user_try = crypt(input, password_hash);
+    if (strcmp(user_try, password_hash) == 0) {
         printf("Access granted\n");
+        free(input);
         return 1;
     }
+    free(input);
     printf("Access denied\n");
     return 0;
 }
